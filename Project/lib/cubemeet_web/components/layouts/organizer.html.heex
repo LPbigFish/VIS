@@ -1,0 +1,39 @@
+<div class="console-layout">
+  <aside class="console-sidebar">
+    <div class="console-brand">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>
+        <span class="brand-name">CubeMeet</span>
+        <span class="console-brand-sub">Organizátor</span>
+      </span>
+    </div>
+    <nav class="console-nav" aria-label="Navigace organizátora">
+      <.console_link href={~p"/organizace"} current={@console_section == "dashboard"}>
+        Přehled soutěží
+      </.console_link>
+      <.console_link href={~p"/organizace/nova"} current={@console_section == "form"}>
+        Nová soutěž
+      </.console_link>
+      <.console_link href={~p"/zapis"} current={@console_section == "recorder"}>
+        Zápis pokusů
+      </.console_link>
+    </nav>
+    <div class="console-sidebar-footer">
+      <a class="console-portal-link" href={~p"/"}>← Veřejný portál</a>
+      <.actor_switcher
+        actor_id={@actor_id}
+        actor_notice={@actor_notice}
+        current_actor={@current_actor}
+        users={@demo_users}
+        organizer_context
+      />
+    </div>
+  </aside>
+
+  <main class="console-main">
+    <div class="console-content">
+      <.flash_group flash={@flash} />
+      {render_slot(@inner_block)}
+    </div>
+  </main>
+</div>

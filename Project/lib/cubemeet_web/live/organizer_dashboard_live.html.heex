@@ -1,0 +1,60 @@
+<Layouts.organizer flash={@flash} current_actor={@current_actor} actor_id={@actor_id} actor_notice={@actor_notice} demo_users={@demo_users} console_section="dashboard">
+  <nav class="breadcrumbs" aria-label="Drozdková navigace">
+    <span>Organizátor</span> <span>/</span> <span>Soutěže</span>
+  </nav>
+
+  <div class="section-head">
+    <h1 style="margin: 0;">Přehled soutěží</h1>
+    <a class="btn btn-primary" href={~p"/organizace/nova"}>+ Nová soutěž</a>
+  </div>
+
+  <%= cond do %>
+    <% @access == :visitor -> %>
+      <.blocked_panel
+        title="Správa soutěží je jen pro organizátory"
+        body="Nejprve vyberte herce s rolí organizátora (např. Demo Organizátor) v přepínači dole vlevo."
+      />
+    <% @access == :not_organizer -> %>
+      <.blocked_panel
+        title="Tento herec není organizátor"
+        body="Vybraný herec ({@current_actor.name}) nemá uloženou roli organizátora. Přepněte na organizačního herece."
+      />
+    <% @competitions == [] -> %>
+      <.empty_state title="Zatím žádné soutěže" body="Vytvořte první koncept soutěže." />
+    <% true -> %>
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Soutěž</th>
+              <th>Stav</th>
+              <th>Termín</th>
+              <th class="num">Kapacita</th>
+              <th>Akce</th>
+            </tr>
+          </thead>
+          <tbody>
+            <%= for c <- @competitions do %>
+              <tr>
+                <td>{c.name}</td>
+                <td><.status_badge status={c.status} /></td>
+                <td class="tnum">{format_datetime(c.starts_at)}</td>
+                <td class="num tnum">{c.capacity}</td>
+                <td>
+                  <div class="row-actions">
+                    <%= if c.status == :draft do %>
+                      <a class="btn btn-sm" href={~p"/organizace/#{c.id}/uprava"}>Upravit koncept</a>
+                    <% end %>
+                    <%= if c.status != :draft do %>
+                      <a class="btn btn-sm" href={~p"/souteze/#{c.id}"}>Veřejná stránka</a>
+                    <% end %>
+                    <a class="btn btn-sm" href={~p"/organizace/#{c.id}/sprava"}>Správa</a>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+  <% end %>
+</Layouts.organizer>

@@ -1,0 +1,131 @@
+<Layouts.organizer flash={@flash} current_actor={@current_actor} actor_id={@actor_id} actor_notice={@actor_notice} demo_users={@demo_users} console_section="recorder">
+  <nav class="breadcrumbs" aria-label="Drozdková navigace">
+    <a href={~p"/organizace"}>Organizátor</a> <span>/</span> <span>Zápis pokusů</span>
+    <%= if @round do %>
+      <span>/</span> <span>{@round.competition_name} — {@round.discipline_name}</span>
+    <% end %>
+  </nav>
+
+  <div class="section-head">
+    <h1 style="margin: 0;">Zápis pokusů</h1>
+    <%= if @round do %>
+      <span class="leaderboard-note">
+        <%= if @final do %>Finální výsledky — soutěž je uzavřená.<% else %>Prozatímní pořadí — může se ještě měnit.<% end %>
+      </span>
+    <% end %>
+  </div>
+
+  <%= if @state == :visitor do %>
+    <.blocked_panel
+      title="Zápis není dostupný"
+      body="Vyberte herce zapisovatele (demo režim bez přihlašování). Zapisovat smí jen soutěžící s aktivním pověřením pro dané kolo."
+    />
+  <% else %>
+    <section class="manage-section" aria-label="Pověřená kola">
+      <%= if @assigned_rounds == [] do %>
+        <.empty_state
+          title="Žádná pověřená kola"
+          body="Tento herec nemá aktivní pověření zapisovatele. Pověření přiděluje organizátor ve správě soutěže."
+        />
+      <% else %>
+        <div class="recorder-rounds">
+          <%= for r <- @assigned_rounds do %>
+            <button
+              type="button"
+              class={if @round && @round.id == r.id, do: "recorder-round-chip recorder-round-active", else: "recorder-round-chip"}
+              phx-click="select-round"
+              phx-value-round_id={r.id}
+              aria-pressed={@round && @round.id == r.id}
+            >
+              {r.competition_name} — {r.discipline_name} ({r.number}. kolo)
+              <.status_badge status={r.status} />
+            </button>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+
+    <%= if @round do %>
+      <% round = @round %>
+      <% writable = round.status == :active and round.competition_status != :closed %>
+      <%= if round.competition_status == :closed do %>
+        <div class="card" role="status">
+          <strong>Soutěž je uzavřená.</strong> Zápis je ukončen, výsledky jsou finální a nelze je měnit.
+        </div>
+      <% else %>
+        <p class="muted">
+          {format_label(round.format, round.attempt_count)} — zápis je možný jen v aktivním kole probíhající soutěže.
+        </p>
+      <% end %>
+
+      <div class="table-scroll recorder-scroll">
+        <table class="data recorder-table">
+          <thead>
+            <tr>
+              <th>Soutěžící</th>
+              <%= for n <- 1..round.attempt_count do %><th class="num">Pokus {n}</th><% end %>
+              <th>Stav</th>
+              <th>Akce</th>
+            </tr>
+          </thead>
+          <tbody>
+            <%= for p <- @participants do %>
+              <% {badge_class, badge_text} = progress_badge(p) %>
+              <tr>
+                <td>
+                  <strong>{p.user_name}</strong>
+                  <%= if p.ranking do %><span class="result-rank tnum">{format_ranking(p.ranking)}</span><% end %>
+                </td>
+                <%= for n <- 1..round.attempt_count do %>
+                  <% attempt = p.attempts_by[n] %>
+                  <td class="num attempt-cell">
+                    <%= if attempt do %>
+                      <span class="result-time tnum">{attempt_text(attempt)}</span>
+                      <%= if b = attempt_badge(attempt) do %><span class={elem(b, 0)}>{elem(b, 1)}</span><% end %>
+                      <%= if writable do %>
+                        <button
+                          type="button"
+                          class="btn btn-sm recorder-correct-btn"
+                          phx-click="begin-correct"
+                          phx-value-attempt_id={attempt.attempt_id}
+                          aria-label={"Opravit pokus #{n} — #{p.user_name}"}
+                        >Opravit</button>
+                      <% end %>
+                    <% else %>
+                      <span class="muted tnum">—.——</span>
+                    <% end %>
+                  </td>
+                <% end %>
+                <td>
+                  <span class={badge_class}>{badge_text}</span>
+                  <div class="muted tnum">
+                    {metric_label(round.format)}: {format_time_cs(if round.format == :best_of_three, do: p.best_time_cs, else: p.average_time_cs)} · best: {format_time_cs(p.best_time_cs)}
+                  </div>
+                </td>
+                <td>
+                  <%= if p.next_missing && writable do %>
+                    <button
+                      type="button"
+                      class="btn btn-live btn-sm"
+                      phx-click="select-participant"
+                      phx-value-round_result_id={p.round_result_id}
+                    >Zapsat pokus {p.next_missing}</button>
+                  <% else %>
+                    <span class="muted">—</span>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+            <%= if @participants == [] do %>
+              <tr><td colspan={round.attempt_count + 3} class="muted">Kolo zatím nemá očekávané účastníky.</td></tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+
+      <%= if @editor do %>
+        <.attempt_editor editor={@editor} />
+      <% end %>
+    <% end %>
+  <% end %>
+</Layouts.organizer>

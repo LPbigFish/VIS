@@ -1,0 +1,135 @@
+<Layouts.organizer flash={@flash} current_actor={@current_actor} actor_id={@actor_id} actor_notice={@actor_notice} demo_users={@demo_users} console_section="form">
+  <nav class="breadcrumbs" aria-label="Drozdková navigace">
+    <a href={~p"/organizace"}>Soutěže</a> <span>/</span>
+    <span>{if @competition && @competition.id, do: "Upravit koncept", else: "Nová soutěž"}</span>
+    <%= if @competition && @competition.id do %><span class="badge badge-warning">Koncept</span><% end %>
+  </nav>
+
+  <%= cond do %>
+    <% @state == :blocked and @blocked_reason == :visitor -> %>
+      <.blocked_panel
+        title="Tvorba soutěží je jen pro organizátory"
+        body="Vyberte herce s rolí organizátora (např. Demo Organizátor) v přepínači dole vlevo."
+      />
+    <% @state == :blocked and @blocked_reason == :not_organizer -> %>
+      <.blocked_panel
+        title="Tento herec není organizátor"
+        body="Vybraný herec ({@current_actor.name}) nemá uloženou roli organizátora."
+      />
+    <% @state == :blocked and @blocked_reason == :not_found -> %>
+      <.blocked_panel
+        title="Koncept nenalezen"
+        body="Koncept neexistuje, nebo není vaše. Cizí i smazané soutěže nejsou dostupné."
+      />
+      <p><a class="btn" href={~p"/organizace"}>← Zpět na přehled</a></p>
+    <% @state == :blocked and @blocked_reason == :not_draft -> %>
+      <.blocked_panel
+        title="Upravit lze pouze koncept"
+        body="Tato soutěž už je zveřejněná — upravovat lze jen nevydané koncepty."
+      />
+      <p><a class="btn" href={~p"/organizace/#{@competition.id}/sprava"}>Přejít na správu soutěže</a></p>
+    <% true -> %>
+      <div class="section-head">
+        <h1 style="margin: 0;">{if @competition && @competition.id, do: "Upravit koncept soutěže", else: "Nová soutěž"}</h1>
+      </div>
+      <p class="muted">
+        Připravte parametry turnaje, vyberte soutěžní disciplíny, nastavte limity přihlášek a zveřejněte soutěž pro účastníky.
+      </p>
+
+      <.form for={@form} phx-change="validate" phx-submit="save-draft" class="form-grid" id="competition-form">
+        <div>
+          <div class="card form-section">
+            <h2>1. Základní identifikační údaje</h2>
+            <div class="field-grid">
+              <div class="field" style="grid-column: 1 / -1;">
+                <label class="field-label" for="competition_name">Název soutěže <span class="required">*</span></label>
+                <input id="competition_name" type="text" name="competition[name]" value={@form_source["name"]} class={field_class(@form, :name)} />
+                <.field_error form={@form} field={:name} />
+              </div>
+              <div class="field">
+                <label class="field-label" for="competition_location">Místo konání <span class="required">*</span></label>
+                <input id="competition_location" type="text" name="competition[location]" value={@form_source["location"]} class={field_class(@form, :location)} />
+                <.field_error form={@form} field={:location} />
+              </div>
+            </div>
+          </div>
+
+          <div class="card form-section">
+            <h2>2. Výběr soutěžních disciplin</h2>
+            <p class="muted">
+              V souladu se zjednodušeným soutěžním modelem získá každá vybraná disciplína při zveřejnění právě jedno finálové kolo
+              (formát podle disciplíny: průměr z 5 pokusů, průměr ze 3 nebo nejlepší ze 3).
+            </p>
+            <fieldset class="discipline-grid">
+              <legend class="visually-hidden">Disciplíny</legend>
+              <%= for d <- @disciplines do %>
+                <label class={
+                  "discipline-card" <> if d.id in @selected_disciplines, do: " discipline-card-checked", else: ""
+                }>
+                  <input
+                    type="checkbox"
+                    name="competition[discipline_ids][]"
+                    value={Integer.to_string(d.id)}
+                    checked={d.id in @selected_disciplines}
+                  />
+                  <span class="discipline-name">{d.name}</span>
+                  <span class="discipline-sub">{round_summary(d.scoring_method)}</span>
+                </label>
+              <% end %>
+            </fieldset>
+          </div>
+
+          <div class="card form-section">
+            <h2>3. Kapacita a parametry registrace</h2>
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="competition_capacity">Maximální kapacita <span class="required">*</span></label>
+                <input id="competition_capacity" type="number" min="1" name="competition[capacity]" value={@form_source["capacity"]} class={field_class(@form, :capacity)} />
+                <.field_error form={@form} field={:capacity} />
+              </div>
+              <div class="field">
+                <label class="field-label" for="competition_deadline">Uzávěrka přihlášek (UTC) <span class="required">*</span></label>
+                <input id="competition_deadline" type="datetime-local" name="competition[registration_deadline]" value={@form_source["registration_deadline"]} class={field_class(@form, :registration_deadline)} />
+                <.field_error form={@form} field={:registration_deadline} />
+              </div>
+              <div class="field">
+                <label class="field-label" for="competition_starts_at">Začátek soutěže (UTC) <span class="required">*</span></label>
+                <input id="competition_starts_at" type="datetime-local" name="competition[starts_at]" value={@form_source["starts_at"]} class={field_class(@form, :starts_at)} />
+                <.field_error form={@form} field={:starts_at} />
+              </div>
+              <div class="field">
+                <label class="field-label" for="competition_ends_at">Konec soutěže (UTC) <span class="required">*</span></label>
+                <input id="competition_ends_at" type="datetime-local" name="competition[ends_at]" value={@form_source["ends_at"]} class={field_class(@form, :ends_at)} />
+                <.field_error form={@form} field={:ends_at} />
+              </div>
+            </div>
+          </div>
+
+          <div class="row-actions">
+            <button type="submit" class="btn btn-primary">💾 Uložit koncept</button>
+            <button type="button" class="btn btn-live" phx-click="publish">
+              ↗ Uložit a zveřejnit
+            </button>
+          </div>
+        </div>
+
+        <aside class="summary-card">
+          <div class="card">
+            <h3>Souhrn soutěže <%= if @competition && @competition.id do %><span class="badge badge-warning">Koncept</span><% end %></h3>
+            <dl>
+              <div class="summary-row"><dt>Název</dt><dd>{@form_source["name"] || "—"}</dd></div>
+              <div class="summary-row"><dt>Místo</dt><dd>{@form_source["location"] || "—"}</dd></div>
+              <div class="summary-row"><dt>Termín</dt><dd class="tnum">{@form_source["starts_at"] || "—"} → {@form_source["ends_at"] || "—"}</dd></div>
+              <div class="summary-row"><dt>Okno registrací do</dt><dd class="tnum">{@form_source["registration_deadline"] || "—"}</dd></div>
+              <div class="summary-row"><dt>Kapacita</dt><dd class="tnum">{@form_source["capacity"] || "—"} míst</dd></div>
+              <div class="summary-row"><dt>Disciplíny</dt><dd class="tnum">{length(@selected_disciplines)} vybrané</dd></div>
+              <div class="summary-row"><dt>Struktura kol</dt><dd>1 finále / disciplína</dd></div>
+            </dl>
+            <p class="muted">
+              Zveřejnění uloží zadaný koncept a zvaliduje kompletní konfiguraci — při chybě zůstane koncept zachován a zobrazí se konkrétní validační chyby.
+            </p>
+          </div>
+        </aside>
+      </.form>
+  <% end %>
+</Layouts.organizer>

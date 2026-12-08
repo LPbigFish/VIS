@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-fixed-dim":"#b4c5ff","inverse-surface":"#213145","tertiary-fixed":"#dae2fd","on-primary-fixed":"#00174b","surface":"#f8f9ff","on-secondary":"#ffffff","error-container":"#ffdad6","secondary-fixed-dim":"#d2bbff","secondary":"#712ae2","surface-container-highest":"#d3e4fe","secondary-fixed":"#eaddff","inverse-on-surface":"#eaf1ff","surface-bright":"#f8f9ff","on-error":"#ffffff","on-background":"#0b1c30","outline":"#737686","surface-container":"#e5eeff","on-tertiary":"#ffffff","error":"#ba1a1a","surface-variant":"#d3e4fe","on-tertiary-container":"#eef0ff","surface-container-low":"#eff4ff","primary-container":"#2563eb","background":"#f8f9ff","on-secondary-fixed-variant":"#5a00c6","on-surface-variant":"#434655","surface-container-lowest":"#ffffff","on-error-container":"#93000a","surface-dim":"#cbdbf5","primary-fixed":"#dbe1ff","surface-tint":"#0053db","on-surface":"#0b1c30","on-tertiary-fixed":"#131b2e","secondary-container":"#8a4cfc","outline-variant":"#c3c6d7","on-secondary-container":"#fffbff","on-primary-container":"#eeefff","primary":"#004ac6","tertiary-container":"#656d84","tertiary-fixed-dim":"#bec6e0","on-primary":"#ffffff","on-secondary-fixed":"#25005a","surface-container-high":"#dce9ff","inverse-primary":"#b4c5ff","tertiary":"#4d556b","on-tertiary-fixed-variant":"#3f465c","on-primary-fixed-variant":"#003ea8"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-sm":"0.5rem","space-lg":"1.5rem","space-2xl":"3rem",margin:"1rem","space-xs":"0.25rem","gutter-desktop":"1.5rem","space-md":"1rem",gutter:"1rem","margin-desktop":"2rem","space-xl":"2rem","margin-tablet":"1.5rem"},fontFamily:{"body-sm":["Inter"],"title-md":["Inter"],"body-md":["Inter"],"headline-lg":["Geist"],"headline-md":["Geist"],"timer-display":["Geist"],"headline-sm":["Geist"],"timer-table":["Geist"],"label-lg":["Geist"],"label-md":["Geist"],"display-lg-mobile":["Geist"],"body-lg":["Inter"],"label-xs":["Geist"],"display-lg":["Geist"]},fontSize:{"body-sm":["12px",{lineHeight:"16px",letterSpacing:"0em",fontWeight:"400"}],"title-md":["16px",{lineHeight:"22px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-md":["22px",{lineHeight:"28px",letterSpacing:"-0.015em",fontWeight:"600"}],"timer-display":["32px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-sm":["18px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"timer-table":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"600"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"-0.005em",fontWeight:"500"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"display-lg-mobile":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"label-xs":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"600"}],"display-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"700"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-60 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-14 px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">grid_view</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm leading-none text-on-surface tracking-tight">CubeMeet</span><span class="font-label-xs text-label-xs uppercase tracking-wider text-outline">WCA Admin</span></div></div><div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-low"><div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div><span class="font-label-xs text-label-xs text-on-surface-variant font-medium">Live</span></div></div><nav class="flex flex-col gap-1 px-space-sm py-space-md" data-active-classes="bg-primary-container text-on-primary font-label-lg rounded-lg shadow-sm"><a class="flex items-center gap-space-sm px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">space_dashboard</span><span>Přehled</span></a><a aria-current="page" class="flex items-center gap-space-sm px-3 py-2 transition-colors bg-primary-container text-on-primary font-label-lg rounded-lg shadow-sm" data-path="competitions" href="#"><span class="material-symbols-outlined text-[20px]">trophy</span><span>Soutěže</span></a><a class="flex items-center gap-space-sm px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="registrations" href="#"><span class="material-symbols-outlined text-[20px]">how_to_reg</span><span>Přihlášky</span></a><a class="flex items-center gap-space-sm px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="record-attempts" href="#"><span class="material-symbols-outlined text-[20px]">timer</span><span>Zápis výsledků</span></a><a class="flex items-center gap-space-sm px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="publish-results" href="#"><span class="material-symbols-outlined text-[20px]">publish</span><span>Publikace výsledků</span></a></nav></div><div class="p-space-sm flex flex-col gap-2"><a class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors group" data-path="public-portal" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">open_in_new</span><span class="font-label-md text-label-md">Veřejný portál</span></div><span class="font-label-xs text-label-xs text-outline">WCA live</span></a><div class="p-space-sm rounded-xl bg-surface-container flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface truncate">Jan Novák</span><span class="font-label-xs text-label-xs text-on-surface-variant truncate">Organizátor</span></div></div><span class="material-symbols-outlined text-outline text-[18px]">unfold_more</span></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-14 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant"><span class="hover:text-on-surface transition-colors cursor-pointer">Soutěže</span><span class="text-outline text-xs">/</span><span class="font-label-md text-label-md text-on-surface">Nová soutěž</span></div><span class="px-2 py-0.5 rounded-full bg-surface-container font-label-xs text-label-xs text-on-surface-variant">Koncept</span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><button class="h-8 px-3 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">visibility</span><span>Náhled</span></button><button class="h-8 px-3 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">save</span><span>Uložit změny</span></button></div><div class="w-px h-6 bg-surface-container"></div><div class="flex items-center gap-space-sm"><a class="flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="public-portal" href="#"><span class="material-symbols-outlined text-[16px]">arrow_back</span><span>Zpět na veřejný portál</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 px-space-lg py-space-lg bg-surface"><div class="flex flex-col w-full max-w-[1560px] mx-auto pb-space-2xl space-y-space-lg">
+<!-- Header Section with Breadcrumb Context and Direct Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-xs text-label-xs uppercase tracking-wider font-semibold">WCA Turnajový modul</span>
+<span class="text-outline text-xs">•</span>
+<span class="font-label-xs text-label-xs text-outline tracking-wide uppercase">UC01: Založení soutěže</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Nová soutěž</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+        Připravte parametry turnaje, vyberte soutěžní disciplíny, nastavte limity přihlášek a zveřejněte soutěž pro účastníky.
+      </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="h-10 px-4 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-1.5 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+<span>Zrušit</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md hover:bg-surface-container-low transition-colors flex items-center gap-1.5 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+<span>Uložit koncept</span>
+</button>
+</div>
+</div>
+<!-- Stepper Progression Bar -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm">
+<!-- Step 1: Completed -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-low transition-colors">
+<div class="w-8 h-8 rounded-full bg-surface-container text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-xs text-label-xs text-outline uppercase tracking-wider">Krok 1</span>
+<span class="material-symbols-outlined text-primary text-[14px]">done_all</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Základní informace</span>
+</div>
+</div>
+<!-- Step 2: Active -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-primary-container text-on-primary shadow-sm relative overflow-hidden">
+<div class="w-8 h-8 rounded-full bg-on-primary/20 text-on-primary flex items-center justify-center shrink-0 font-headline-sm text-headline-sm">
+          2
+        </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-xs text-label-xs text-on-primary/80 uppercase tracking-wider">Krok 2</span>
+<span class="px-1.5 py-0.2 rounded bg-on-primary text-primary-container font-label-xs text-label-xs font-bold uppercase tracking-widest text-[9px]">Aktivní</span>
+</div>
+<span class="font-label-md text-label-md text-on-primary font-semibold truncate">Disciplíny a kola</span>
+</div>
+</div>
+<!-- Step 3: Upcoming -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-lowest transition-colors opacity-75">
+<div class="w-8 h-8 rounded-full bg-surface-container text-outline flex items-center justify-center shrink-0 font-label-md text-label-md">
+          3
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-xs text-label-xs text-outline uppercase tracking-wider">Krok 3</span>
+<span class="font-label-md text-label-md text-on-surface-variant truncate">Kapacita a registrace</span>
+</div>
+</div>
+<!-- Step 4: Upcoming -->
+<div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-lowest transition-colors opacity-75">
+<div class="w-8 h-8 rounded-full bg-surface-container text-outline flex items-center justify-center shrink-0 font-label-md text-label-md">
+          4
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-xs text-label-xs text-outline uppercase tracking-wider">Krok 4</span>
+<span class="font-label-md text-label-md text-on-surface-variant truncate">Kontrola a zveřejnění</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Grid (8 cols left / 4 cols right sticky) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT PANEL: Primary Form Content (8 cols) -->
+<div class="lg:col-span-8 space-y-space-lg">
+<!-- Section 1: Základní údaje o turnaji -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">1. Základní identifikační údaje</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Oficiální název a specifikace místa konání turnaje</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-primary font-label-xs text-label-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+            WCA Standard
+          </span>
+</div>
+<div class="space-y-4 pt-2">
+<!-- Turnaj název -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="comp-name">
+              Název soutěže <span class="text-error">*</span>
+</label>
+<div class="relative">
+<input class="w-full h-10 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all outline-none" id="comp-name" type="text" value="Prague Spring Speedcubing 2027">
+<span class="absolute right-3 top-2.5 font-label-xs text-label-xs text-outline">Oficiální formát</span>
+</div>
+</div>
+<!-- Místo a město -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="comp-venue">
+                Místo konání (hala, adresa) <span class="text-error">*</span>
+</label>
+<div class="relative">
+<input class="w-full h-10 px-3.5 pl-9 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all outline-none" id="comp-venue" type="text" value="Sokol Královské Vinohrady, Polská 1, Praha 2">
+<span class="material-symbols-outlined absolute left-2.5 top-2.5 text-outline text-[18px]">location_on</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="comp-city">
+                Město / Region <span class="text-error">*</span>
+</label>
+<input class="w-full h-10 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all outline-none" id="comp-city" type="text" value="Praha">
+</div>
+</div>
+<!-- Datum a typ akce -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="comp-date">
+                Datum konání <span class="text-error">*</span>
+</label>
+<div class="relative">
+<input class="w-full h-10 px-3.5 pl-9 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all outline-none" id="comp-date" type="text" value="15.–16. května 2027">
+<span class="material-symbols-outlined absolute left-2.5 top-2.5 text-outline text-[18px]">calendar_today</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="comp-type">
+                Typ akce
+              </label>
+<select class="w-full h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all outline-none" id="comp-type">
+<option selected="">Prezenční víkendový turnaj (2 dny)</option>
+<option>Jednodenní lokální turnaj</option>
+<option>Mistrovství republiky (3 dny)</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Výběr soutěžních disciplín (ER domain rules: 1 round, 5 attempts, Ao5) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">category</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">2. Výběr soutěžních disciplín</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Striktní formát: 1 kolo na disciplínu s průměrem z 5 pokusů (Ao5)</p>
+</div>
+</div>
+<span class="self-start sm:self-auto px-2.5 py-1 rounded-full bg-primary-container/10 text-primary font-label-xs text-label-xs font-semibold">
+            4 zvolené disciplíny
+          </span>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            V souladu se zjednodušeným soutěžním modelem má každá zvolená disciplína právě <span class="font-semibold text-on-surface">1 finálové kolo</span> s formátem průměru z <span class="font-semibold text-on-surface">5 pokusů (Ao5)</span>. Časové limity a bloky jsou automaticky přizpůsobeny harmonogramu stolů.
+          </p>
+</div>
+<!-- Discipline Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm pt-2" id="disciplines-container">
+<!-- Discipline Card 1: 3x3x3 (Selected) -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer shadow-sm relative group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[24px]">view_in_ar</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">3×3×3 Cube</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-label-xs text-label-xs font-semibold">Hlavní událost</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">1 kolo • 5 pokusů (Ao5)</span>
+</div>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs bg-surface-container-lowest/70 px-3 py-2 rounded-lg">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">timer</span> Limit: 5:00 min</span>
+
+<span class="text-primary font-semibold">80 účastníků</span>
+</div>
+</div>
+<!-- Discipline Card 2: 2x2x2 (Selected) -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer shadow-sm relative group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[24px]">grid_goldenratio</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">2×2×2 Cube</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-xs text-label-xs text-on-surface-variant">1 kolo • 5 pokusů (Ao5)</span>
+</div>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs bg-surface-container-lowest/70 px-3 py-2 rounded-lg">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">timer</span> Limit: 2:00 min</span>
+
+<span class="text-primary font-semibold">70 účastníků</span>
+</div>
+</div>
+<!-- Discipline Card 3: Pyraminx (Selected) -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer shadow-sm relative group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[24px]">change_history</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pyraminx</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-xs text-label-xs text-on-surface-variant">1 kolo • 5 pokusů (Ao5)</span>
+</div>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs bg-surface-container-lowest/70 px-3 py-2 rounded-lg">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">timer</span> Limit: 3:00 min</span>
+
+<span class="text-primary font-semibold">55 účastníků</span>
+</div>
+</div>
+<!-- Discipline Card 4: 3x3x3 One-Handed (Selected) -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer shadow-sm relative group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[24px]">front_hand</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">3×3×3 One-Handed</h3>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-label-xs text-label-xs text-on-surface-variant">1 kolo • 5 pokusů (Ao5)</span>
+</div>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-label-xs text-label-xs bg-surface-container-lowest/70 px-3 py-2 rounded-lg">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">timer</span> Limit: 4:00 min</span>
+
+<span class="text-primary font-semibold">45 účastníků</span>
+</div>
+</div>
+<!-- Discipline Card 5: 4x4x4 Cube (Unselected) -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low transition-all cursor-pointer shadow-sm opacity-80 hover:opacity-100 group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-outline group-hover:text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">grid_4x4</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">4×4×4 Cube</h3>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Standardní formát Ao5</span>
+</div>
+</div>
+<button class="w-7 h-7 rounded-full bg-surface-container text-outline group-hover:bg-primary-container group-hover:text-on-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-outline font-label-xs text-label-xs">
+<span>Časový limit: 6:00 min</span>
+
+</div>
+</div>
+<!-- Discipline Card 6: Megaminx (Unselected) -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low transition-all cursor-pointer shadow-sm opacity-80 hover:opacity-100 group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-outline group-hover:text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">pentagon</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Megaminx</h3>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Standardní formát Ao5</span>
+</div>
+</div>
+<button class="w-7 h-7 rounded-full bg-surface-container text-outline group-hover:bg-primary-container group-hover:text-on-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-outline font-label-xs text-label-xs">
+<span>Časový limit: 5:00 min</span>
+
+</div>
+</div>
+<!-- Discipline Card 7: Skewb (Unselected) -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low transition-all cursor-pointer shadow-sm opacity-80 hover:opacity-100 group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-outline group-hover:text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">diamond</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Skewb</h3>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Standardní formát Ao5</span>
+</div>
+</div>
+<button class="w-7 h-7 rounded-full bg-surface-container text-outline group-hover:bg-primary-container group-hover:text-on-primary flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-outline font-label-xs text-label-xs">
+<span>Časový limit: 2:30 min</span>
+
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Kapacita a parametry registrace -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">3. Kapacita a parametry registrace</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Správa maximálního počtu soutěžících, poplatků a schvalovacího procesu</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-xs text-label-xs text-on-surface-variant">UC03 Modul</span>
+</div>
+<div class="space-y-4 pt-2">
+<!-- Limit & Poplatek -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block font-label-md text-label-md text-on-surface" for="comp-capacity">
+                  Maximální kapacita&nbsp;<span class="text-error">*</span>
+</label>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-primary font-label-xs text-label-xs font-medium">Doporučeno pro 6 stolů</span>
+</div>
+<div class="relative">
+<input class="w-full h-10 px-3.5 pr-24 rounded-lg bg-surface-container-low text-on-surface font-headline-sm text-headline-sm focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all outline-none" id="comp-capacity" type="number" value="80">
+<span class="absolute right-3 top-2.5 font-label-sm text-body-sm text-outline">soutěžících</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="comp-fee">
+                Startovné za účastníka <span class="text-error">*</span>
+</label>
+<div class="relative">
+<input class="w-full h-10 px-3.5 pr-14 rounded-lg bg-surface-container-low text-on-surface font-headline-sm text-headline-sm focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all outline-none" id="comp-fee" type="text" value="350">
+<span class="absolute right-3 top-2.5 font-body-md text-body-md text-outline">Kč</span>
+</div>
+</div>
+</div>
+<!-- Termíny registrací -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="reg-start">
+                Zahájení registrací <span class="text-error">*</span>
+</label>
+<div class="relative">
+<input class="w-full h-10 px-3.5 pl-9 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all outline-none" id="reg-start" type="text" value="1. dubna 2027, 18:00">
+<span class="material-symbols-outlined absolute left-2.5 top-2.5 text-outline text-[18px]">event_available</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="reg-end">
+                Uzávěrka přihlášek <span class="text-error">*</span>
+</label>
+<div class="relative">
+<input class="w-full h-10 px-3.5 pl-9 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all outline-none" id="reg-end" type="text" value="8. května 2027, 23:59">
+<span class="material-symbols-outlined absolute left-2.5 top-2.5 text-outline text-[18px]">event_busy</span>
+</div>
+</div>
+</div>
+<!-- Radio schvalování přihlášek -->
+<div class="pt-2">
+<span class="block font-label-md text-label-md text-on-surface mb-2">Režim akceptace účastníků (Workflow UC03)</span>
+<div class="space-y-2">
+<label class="flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input checked="" class="mt-1 w-4 h-4 text-primary focus:ring-primary" name="approval-type" type="radio">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Schvalování přihlášek organizátorem<br></span>
+<span class="px-2 py-0.2 rounded-full bg-primary/10 text-primary font-label-xs text-label-xs font-semibold">Doporučeno</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Každá registrace projde kontrolou organizátora (platba, ověření WCA profilu) před zařazením do startovní listiny.</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-colors">
+<input class="mt-1 w-4 h-4 text-primary focus:ring-primary" name="approval-type" type="radio">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Automatické schvalování do naplnění kapacity</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Soutěžící jsou automaticky potvrzeni okamžitě po odeslání formuláře až do limitu 80 míst.</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: Sticky Live Summary Preview (4 cols) -->
+<div class="lg:col-span-4 sticky top-20 space-y-space-md">
+<!-- Summary Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-md space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">preview</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Souhrn soutěže</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-xs text-label-xs font-semibold uppercase tracking-wider">
+            Koncept
+          </span>
+</div>
+<!-- Visual Venue Card Micro-banner -->
+<div class="p-3.5 rounded-xl bg-surface-container flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[26px]">emoji_events</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate leading-tight">Prague Spring 2027</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5 truncate">
+<span class="material-symbols-outlined text-[14px]">place</span> Vinohrady, Praha
+            </span>
+</div>
+</div>
+<!-- Structured Key Value Stats -->
+<div class="space-y-2.5 pt-1 text-body-sm font-body-sm">
+<div class="flex items-center justify-between py-1.5 bg-surface-container-low px-3 rounded-lg">
+<span class="text-on-surface-variant font-label-sm text-label-md">Termín konání</span>
+<span class="font-semibold text-on-surface">15.–16. 5. 2027</span>
+</div>
+<div class="flex items-center justify-between py-1.5 bg-surface-container-low px-3 rounded-lg">
+<span class="text-on-surface-variant font-label-sm text-label-md">Vybrané disciplíny</span>
+<span class="font-semibold text-primary">4 disciplíny</span>
+</div>
+<!-- Active Disciplines Mini-pills -->
+<div class="flex flex-wrap gap-1 px-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-xs text-label-xs font-medium">3×3×3</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-xs text-label-xs font-medium">2×2×2</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-xs text-label-xs font-medium">Pyraminx</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-xs text-label-xs font-medium">3×3×3 OH</span>
+</div>
+<div class="flex items-center justify-between py-1.5 bg-surface-container-low px-3 rounded-lg">
+<span class="text-on-surface-variant font-label-sm text-label-md">Struktura kol</span>
+<span class="font-semibold text-on-surface">1 kolo / disc. (Ao5)</span>
+</div>
+<div class="flex items-center justify-between py-1.5 bg-surface-container-low px-3 rounded-lg">
+<span class="text-on-surface-variant font-label-sm text-label-md">Kapacita &amp; Stoly</span>
+<span class="font-semibold text-on-surface">80 míst (6 stolů)</span>
+</div>
+<div class="flex items-center justify-between py-1.5 bg-surface-container-low px-3 rounded-lg">
+<span class="text-on-surface-variant font-label-sm text-label-md">Startovní poplatek</span>
+<span class="font-semibold text-on-surface">350 Kč / osoba</span>
+</div>
+<div class="flex items-center justify-between py-1.5 bg-surface-container-low px-3 rounded-lg">
+<span class="text-on-surface-variant font-label-sm text-label-md">Okno registrací</span>
+<span class="font-semibold text-on-surface text-[12px]">1. 4. – 8. 5. 2027</span>
+</div>
+</div>
+<!-- Readiness Progress / Validation Meter -->
+<div class="space-y-1.5 pt-2">
+<div class="flex items-center justify-between font-label-xs text-label-xs">
+<span class="text-on-surface-variant uppercase tracking-wider font-semibold">Připravenost konfigurace</span>
+<span class="text-primary font-bold">85 %</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-500" style="width: 85%;"></div>
+</div>
+</div>
+<!-- Info Validation Alert -->
+<div class="p-3.5 rounded-lg bg-surface-container-high text-on-surface-variant flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">verified_user</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+            Před zveřejněním proběhne automatická kontrola integrity dat a termínů. Po publikaci bude turnaj ihned dostupný ve veřejném katalogu CubeMeet.
+          </p>
+</div>
+<!-- Action CTAs -->
+<div class="pt-2 space-y-2">
+<button class="w-full h-11 px-4 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-all flex items-center justify-center gap-2 shadow-md" type="button">
+<span>Pokračovat ke kontrole</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full h-9 px-4 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>Uložit rozpracovaný koncept</span>
+</button>
+</div>
+</div>
+<!-- Quick Tips Card -->
+
+</div>
+</div>
+</div></main></div>
+
+</body></html>

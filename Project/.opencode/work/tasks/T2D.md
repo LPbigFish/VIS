@@ -1,0 +1,33 @@
+# T2D — remove auth, finish foundation corrections
+
+- Status implemented, not verified. Assignment `.opencode/work/assignment.md` (latest simplification amendment + original §7/§8/§11 as relevant); progress `.opencode/work/progress.md` final amendment/current-resume sections. This is the handoff.
+- Native builder `ses_dd22a415effe0E6cu5M9B4DOBm` completed; report `.opencode/work/reports/builder-T2D-1.md` read. Independent V2D next; questions recorded in progress.
+- Subsequent V2D FAIL `.opencode/work/reports/verifier-foundation-3.md`: F13 hash-data loss and F14 missing durable upgrade coverage; scoped domain fixes pass. T2D1 correction handoff in progress.md; this original task remains implemented, not accepted.
+- Final disposition: verified after T2D1/T2D2; `.opencode/work/reports/verifier-foundation-5.md` PASS for current auth-free foundation, all assigned findings closed. Earlier statuses above are history. T3 now ready.
+- Requirements AM2/AM3, remaining R5 user/capability rules, R6/R7/R17 attempt persistence, R25 regressions, R30/R31 honest plan/checks. AM4 UI stays scheduled, not implemented here.
+- Dependencies: TSIMP verified PASS `.opencode/work/reports/verifier-docs-1.md`; T2/T2C existing app; `.opencode/work/reports/verifier-foundation-2.md:53–120` exact F3/F6/F9–F12; builder-T2C-1.md:24–53 has historical claims to amend explicitly, not overwrite.
+- Workspace `/home/lpbigfish/Projects/VIS/Project`, main HEAD 580a728, native aarch64. No other builder active. Load `ponytail` + `elixir`, grep every caller of changed APIs, read actual locked libraries, use `nix develop path:. -c`.
+
+## Owned paths / preservation
+
+- Owned: `lib/cubemeet/accounts.ex`, `lib/cubemeet/accounts/`, existing web auth plug and direct replacement if needed, affected tests/fixtures/data-case docs, NEW migration(s), `mix.exs`/`mix.lock` auth dependency removal only, `docs/IMPLEMENTATION_PLAN.md`, own report.
+- Do not rewrite the two already-applied migrations. Legacy auth literals there are history, not live dependencies. New migrations must handle fresh schema and already-T2C databases.
+- Preserve config/, AGENTS/README/prompts, opencode.json, flake/lock, ui_stitch/, staging, parent deletions, old reports and workflow records. No commit/push or nested workers. Never reset working dev/test DBs; checks use isolated DBs/copies under `/tmp/opencode/t2d/`.
+- Before-state `.opencode/work/artifacts/t2d-baseline/`: files.before.sha + source.before.tar provide exact untracked-source baseline; protected.before.sha/status.before/index.before.sha support independent preservation checks. Do not modify these.
+
+## Smallest complete change
+
+1. **AM3 auth removal:** delete password/hash/login/token issuance/expiry/revocation code, BearerAuth and auth-only tests. Remove bcrypt and orphan-only deps from mix files without upgrading unrelated locks. Users become simple demo/domain records; keep name, supported email validation/uniqueness, can_organize and persisted IDs. Provide only small provisioning/list/lookup APIs needed by seeded demo actor selection; no passwords, login, session framework or public self-registration. Actor lookup must return a real DB user, never trust submitted privilege fields. UI/API selection wiring can stay with T6/T8; document demo-only/not production-secure. Do not add a generic role/security subsystem.
+2. Update ALL callers, fixtures, raw SQL tests and data-case examples together. Remove auth-only tables/columns via a safe forward migration if feasible, keeping user IDs and business/audit rows intact; no fake passwords to satisfy an obsolete NOT NULL. Do not silently discard nonempty credential/token data: block/report safe options if needed. Historical migration auth code can remain. No gratuitous table rebuilds or DB helper frameworks.
+3. **F9:** persisted DNF accepts NULL OR positive INTEGER time on insert/update and valid upgrade; OK requires positive INTEGER, DNS NULL, no fractional/negative/overflow measured values. Keep changesets consistent. Add positive DNF with/without-time and negative cases.
+4. **F3:** protect invariant through ALL relevant parent mutations: shrinking round Ao5→Bo3 with attempt5, reassigning result to same-discipline Bo3; neither may leave attempt_number > parent attempt_count. Cover insert/update/reassignment valid cases too, using tiny schema guards, not future service-only validation.
+5. **F10:** non-destructive preflight for surviving domain invariants before declaring an upgrade corrected. On incompatible legacy attempts or blank rejection/correction reasons, identify affected table/IDs and abort/report; no auto-delete/repair, especially append-only audit. Test populated initial-only AND already-T2C upgrade paths, including valid DNF NULL and failed preflight leaving data/version intact. Retired token/password defects are not a new auth project.
+6. **F11:** make reason UPDATE regression actually reach its UPDATE; no earlier duplicate insert; match intended constraint/error, not a broad substring echoed in SQL. **F12:** append precise historical corrections (T2C added14/total16 triggers; password/date tests7 each; 11 domain + token + migrations =13 historical tables). Report actual NEW counts separately, don't rewrite old reports. Preserve corrected composite-FK/recorder prose.
+7. Email F6 is not an excuse for complex Unicode auth work: no email login remains. Keep a coherent supported demo-user input/storage policy and surviving uniqueness checks; explicitly report disposition of any remaining normalization limitation instead of falsely claiming it fixed or deleting unrelated validations.
+
+## Acceptance / report
+
+- Persistent small regressions for demo user creation/list/lookup, invalid/unknown actor IDs as appropriate, no privilege escalation through selection input; removal of live auth/deps; F3/F9/F10/F11. Test old protections (audit REPLACE/update/delete, graph FKs, dates/reasons), positive normal paths and populated upgrades.
+- Focused tests then full current suite; sequential `mix format --check-formatted`, `mix compile --warnings-as-errors`. Fresh isolated setup + idempotent seed, valid upgrade from each historical version and invalid-upgrade rollback. Test/compile must not overlap same _build.
+- No browser required for this non-UI task; do not claim later UCs/API/UI/cache behavior complete. No new dependencies/abstractions for a few lines.
+- Report `.opencode/work/reports/builder-T2D-1.md` ≤40 lines: exact changed paths, actual commands/results/counts, finding disposition, explicit historical amendments, migration/data policy and honest remaining limits. Builder success is implemented, not verified.

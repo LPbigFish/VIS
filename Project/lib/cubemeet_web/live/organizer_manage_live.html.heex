@@ -1,0 +1,285 @@
+<Layouts.organizer flash={@flash} current_actor={@current_actor} actor_id={@actor_id} actor_notice={@actor_notice} demo_users={@demo_users} console_section="dashboard">
+  <nav class="breadcrumbs" aria-label="Drozdková navigace">
+    <a href={~p"/organizace"}>Soutěže</a> <span>/</span>
+    <span>{if @state == :ready, do: @competition.name, else: "Nenalezena"}</span>
+  </nav>
+
+  <%= if @state == :blocked do %>
+    <.blocked_panel
+      title="Správa není dostupná"
+      body="Soutěž neexistuje, není vaše, nebo zde není vybraný organizátor. Vyberte herce organizátora — vlastníka soutěže."
+    />
+    <p><a class="btn" href={~p"/organizace"}>← Zpět na přehled</a></p>
+  <% else %>
+    <% c = @competition %>
+    <div class="section-head">
+      <h1 style="margin: 0;">{c.name} <.status_badge status={c.status} /></h1>
+      <div class="row-actions">
+        <%= if c.status == :draft do %>
+          <a class="btn" href={~p"/organizace/#{c.id}/uprava"}>Upravit koncept</a>
+        <% end %>
+        <a class="btn" href={~p"/souteze/#{c.id}"}>Veřejná stránka</a>
+      </div>
+    </div>
+
+    <%= if c.status == :closed do %>
+      <div class="card" role="status">
+        <strong>Soutěž je uzavřená.</strong> Zveřejněné výsledky jsou finální a nelze je měnit.
+        Soubor s výsledky ale můžete uložit jako trvalý JSON archiv a kdykoli stáhnout (sekce Zveřejnění výsledků níže).
+      </div>
+    <% end %>
+
+    <section class="manage-section">
+      <h2>Přihlášky ({length(@registrations)})</h2>
+      <%= if @registrations == [] do %>
+        <.empty_state title="Žádné přihlášky" body="Soutěž zatím nemá žádné přihlášené soutěžící." />
+      <% else %>
+        <div class="table-scroll">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Soutěžící</th>
+                <th>Disciplíny</th>
+                <th>Stav</th>
+                <th>Akce</th>
+              </tr>
+            </thead>
+            <tbody>
+              <%= for row <- @registrations do %>
+                <% reg = row.registration %>
+                <tr>
+                  <td>{row.user_name}</td>
+                  <td>
+                    <%= for name <- String.split(row.disciplines, ";", trim: true) do %>
+                      <span class="pill">{name}</span>
+                    <% end %>
+                  </td>
+                  <td>
+                    <.status_badge status={reg.status} />
+                    <%= if reg.status == :rejected and reg.rejection_reason do %>
+                      <p class="rejection-reason">{reg.rejection_reason}</p>
+                    <% end %>
+                  </td>
+                  <td>
+                    <%= if reg.status == :pending and c.status != :closed do %>
+                      <div class="row-actions">
+                        <button class="btn btn-primary btn-sm" phx-click="approve" phx-value-id={reg.id}>Schválit</button>
+                        <button class="btn btn-danger btn-sm" phx-click="begin-reject" phx-value-id={reg.id}>Zamítnout…</button>
+                      </div>
+                    <% else %>
+                      <span class="muted">—</span>
+                    <% end %>
+                  </td>
+                </tr>
+                <%= if @rejecting_registration == reg.id do %>
+                  <tr>
+                    <td colspan="4">
+                      <.form for={%{}} phx-submit="confirm-reject" class="inline-form">
+                        <input type="hidden" name="registration_id" value={reg.id} />
+                        <input type="text" name="reason" id={"reject-reason-#{reg.id}"} required placeholder="Důvod zamítnutí (povinný)" aria-label="Důvod zamítnutí" />
+                        <button type="submit" class="btn btn-danger btn-sm">Potvrdit zamítnutí</button>
+                        <button type="button" class="btn btn-sm" phx-click="cancel-reject">Zrušit</button>
+                      </.form>
+                    </td>
+                  </tr>
+                <% end %>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% end %>
+    </section>
+
+    <section class="manage-section">
+      <h2>Kola a zapisovatelé</h2>
+      <%= if @rounds == [] do %>
+        <.empty_state
+          title="Zatím žádná kola"
+          body="Kola vznikají automaticky při zveřejnění konceptu — jedno finálové kolo na disciplínu."
+        />
+      <% else %>
+        <%= for round <- @rounds do %>
+          <% recorders = @recorders[round.id] || [] %>
+          <div class="card">
+            <div class="section-head">
+              <h3 style="margin: 0;">
+                {round.discipline_name} — {round.number}. kolo
+                <span class="pill">{format_pill(round.format)}</span>
+                <.status_badge status={round.status} />
+              </h3>
+              <%= if c.status != :closed do %>
+                <div class="row-actions">
+                  <%= if round.status == :active do %>
+                    <a class="btn btn-sm" href={~p"/zapis?round=#{round.id}"}>Zápis pokusů</a>
+                  <% end %>
+                  <%= if round.status == :scheduled do %>
+                    <button class="btn btn-primary btn-sm" phx-click="round-action" phx-value-action="start" phx-value-round_id={round.id}>
+                      ▶ Zahájit kolo
+                    </button>
+                  <% end %>
+                  <%= if round.status == :active do %>
+                    <button class="btn btn-sm" phx-click="round-action" phx-value-action="close" phx-value-round_id={round.id}>
+                      ⏹ Uzavřít kolo (jen po dokončení zápisu)
+                    </button>
+                  <% end %>
+                  <%= if round.status == :closed and c.status != :closed do %>
+                    <button class="btn btn-sm" phx-click="round-action" phx-value-action="reopen" phx-value-round_id={round.id}>
+                      ↺ Znovu otevřít
+                    </button>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+
+            <p class="muted">
+              Zapisovatelé:
+              <%= if recorders == [] do %>
+                nikdo
+              <% else %>
+                <%= for rec <- recorders do %>
+                  <span class="pill">{rec.user_name}</span>
+                  <%= if round.status != :closed and c.status != :closed do %>
+                    <button
+                      class="btn btn-danger btn-sm"
+                      phx-click="revoke-recorder"
+                      phx-value-round_id={round.id}
+                      phx-value-user_id={rec.user_id}
+                    >
+                      Odvolat {rec.user_name}
+                    </button>
+                  <% end %>
+                <% end %>
+              <% end %>
+            </p>
+
+            <%= if round.status != :closed and c.status != :closed do %>
+              <.form for={%{}} phx-submit="assign-recorder" class="inline-form">
+                <input type="hidden" name="round_id" id={"recorder-round-#{round.id}"} value={round.id} />
+                <label class="field-label" for={"recorder-select-#{round.id}"}>Přidělit zapisovatele</label>
+                <select id={"recorder-select-#{round.id}"} name="user_id" class="actor-select">
+                  <%= for u <- @users do %>
+                    <option value={Integer.to_string(u.id)} disabled={recorder?(@recorders[round.id], u.id)}>
+                      {u.name}{if u.can_organize, do: " — organizátor"}
+                    </option>
+                  <% end %>
+                </select>
+                <button type="submit" class="btn btn-sm">Přidělit</button>
+              </.form>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </section>
+
+    <section class="manage-section">
+      <h2>Zveřejnění výsledků</h2>
+      <%= if c.status == :closed do %>
+        <div class="card" role="status">
+          <p style="margin-top: 0;">
+            <strong>Soutěž je uzavřená</strong> — výsledky byly finálně zveřejněny {format_datetime(c.results_published_at)}
+            a již nelze změnit. Trvalou kopii výsledků uložíte tlačítkem „Exportovat výsledky“; uložený soubor
+            je pak kdykoli ke stažení a jeho stažení nic nevytváří ani nepřepisuje.
+          </p>
+          <div class="row-actions">
+            <button class="btn btn-primary" phx-click="export-results">Exportovat výsledky</button>
+            <%= if @export do %>
+              <a class="btn" href={~p"/souteze/#{c.id}/export"} download>
+                Stáhnout uložený export ({@export.filename})
+              </a>
+            <% end %>
+          </div>
+          <%= if @export do %>
+            <p class="muted">Uložený export: {@export.filename} (verze dat {@export.data_version}).</p>
+          <% else %>
+            <p class="muted">Uložený export zatím neexistuje — tlačítkem jej vytvoříte; stažení jej nevytváří.</p>
+          <% end %>
+        </div>
+      <% else %>
+        <%= if @publication do %>
+          <div class="card preview-box">
+            <p><strong>Stav připravenosti (verze dat: <span class="tnum">{@publication.data_version}</span>)</strong></p>
+            <div class={preview_class(@publication)}>
+              {if @publication.ready_to_publish, do: "✓ Soutěž je připravena ke zveřejnění.", else: "✗ Zveřejnění zatím není možné:"}
+            </div>
+            <%= if @publication.unclosed_rounds != [] do %>
+              <div class="preview-item preview-bad">Neuzavřená kola: {round_ids_text(@publication.unclosed_rounds)}</div>
+            <% end %>
+            <%= if @publication.missing_results != [] do %>
+              <div class="preview-item preview-bad">Chybějící výsledky v kolech: {round_ids_text(@publication.missing_results)}</div>
+            <% end %>
+            <%= if @publication.missing_attempts != [] do %>
+              <div class="preview-item preview-bad">
+                Neúplné pokusy:
+                <%= for entry <- @publication.missing_attempts do %>
+                  <span class="tnum">kolo {entry.round_id}: {entry.recorded}/{entry.required}</span>
+                <% end %>
+              </div>
+            <% end %>
+
+            <h3 style="margin-bottom: 0;">Náhled výsledků k potvrzené verzi {@publication.data_version}</h3>
+            <div class="table-scroll">
+              <table class="data" aria-label="Náhled finálních výsledků">
+                <thead>
+                  <tr>
+                    <th>Disciplína — kolo</th>
+                    <th>Soutěžící</th>
+                    <th class="num">Pořadí</th>
+                    <th class="num">Best</th>
+                    <th class="num">Průměr</th>
+                    <th>Stav</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <%= for round <- @preview_rounds do %>
+                    <%= for {entry, i} <- Enum.with_index(round.entries) do %>
+                      <tr>
+                        <%= if i == 0 do %>
+                          <td rowspan={length(round.entries)}>{round.label}</td>
+                        <% end %>
+                        <td>{entry.user_name}</td>
+                        <td class="num tnum">{format_ranking(entry.ranking)}</td>
+                        <td class="num tnum">{format_time_cs(entry.best_time_cs)}</td>
+                        <td class="num tnum">{format_time_cs(entry.average_time_cs)}</td>
+                        <td><span class={badge_class(entry.result_status)}>{result_status_label(entry.result_status)}</span></td>
+                      </tr>
+                    <% end %>
+                    <%= if round.entries == [] do %>
+                      <tr><td>{round.label}</td><td colspan="5" class="muted">bez výsledků</td></tr>
+                    <% end %>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+
+            <%= if @publication.ready_to_publish do %>
+              <div class="row-actions">
+                <button class="btn btn-primary" phx-click="begin-publish">Zveřejnit finální výsledky…</button>
+              </div>
+              <%= if @confirm_publish do %>
+                <div class="card" role="alertdialog" aria-label="Potvrzení zveřejnění výsledků">
+                  <p>
+                    <strong>Trvale zveřejnit výsledky výše?</strong> Potvrzení používá verzi z tohoto náhledu
+                    (<span class="tnum">{@publication.data_version}</span>). Pokud se data mezitím změní, zveřejnění se bezpečně odmítne
+                    a náhled se obnoví. Po zveřejnění je soutěž nezměnitelná.
+                  </p>
+                  <div class="row-actions">
+                    <button class="btn btn-primary" phx-click="confirm-publish">Potvrdit zveřejnění</button>
+                    <button class="btn" phx-click="cancel-publish">Zrušit</button>
+                  </div>
+                </div>
+              <% end %>
+            <% else %>
+              <p class="muted">Dokončete zápis všech pokusů a uzavřete všechna kola — náhled se průběžně aktualizuje.</p>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="muted">Náhled zveřejnění není dostupný pro aktuální stav soutěže.</p>
+        <% end %>
+      <% end %>
+    </section>
+
+    <p class="muted">
+      Zapisovat smí jen soutěžící s aktivním pověřením — <a href={~p"/zapis"}>zápis pokusů</a>.
+    </p>
+  <% end %>
+</Layouts.organizer>

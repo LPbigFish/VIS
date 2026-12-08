@@ -1,0 +1,68 @@
+<Layouts.app flash={@flash} current_actor={@current_actor} actor_id={@actor_id} actor_notice={@actor_notice} demo_users={@demo_users}>
+  <section class="hero">
+    <div>
+      <p class="muted">Kalendář turnajů ČR a SR</p>
+      <h1>Speedcubing soutěže na jednom místě</h1>
+      <p>Najděte soutěž, přihlaste se do vybraných disciplín a sledujte zveřejněné výsledky.</p>
+    </div>
+  </section>
+
+  <nav class="tabbar" aria-label="Stav soutěží">
+    <%= for {key, label} <- [{"all", "Vše"}, {"upcoming", "Nadcházející"}, {"running", "Probíhající"}, {"closed", "Ukončené"}] do %>
+      <a class={if @status_key == key, do: "tab tab-active", else: "tab"} href={if key == "all", do: "/", else: "/?status=#{key}"} aria-current={if @status_key == key, do: "page"}>
+        {label}
+      </a>
+    <% end %>
+  </nav>
+
+  <%= if @entries == [] do %>
+    <.empty_state title="Žádné soutěže v této kategorii" body="Zkuste jiný stav — katalog ukazuje jen skutečná data." />
+  <% else %>
+    <div class="catalog-grid">
+      <%= for entry <- @entries do %>
+        <% c = entry.competition %>
+        <article id={"competition-card-#{c.id}"} class={"card competition-card" <> if c.status == :running, do: " competition-card-live", else: ""}>
+          <div class="card-head">
+            <.status_badge status={c.status} />
+          </div>
+          <h3 style="margin: 0;">
+            <a href={~p"/souteze/#{c.id}"}>{c.name}</a>
+          </h3>
+          <p class="card-meta">
+            <span>🗓 {format_datetime(c.starts_at)} – {format_datetime(c.ends_at)}</span>
+            <span>📍 {c.location}</span>
+          </p>
+          <div class="card-capacity capacity">
+            <span class="muted">Kapacita <span class="tnum">{c.capacity}</span> míst</span>
+            <span class={if entry.free_capacity > 0, do: "capacity-free", else: "capacity-full"}>
+              {if entry.free_capacity > 0, do: "Volná místa: #{entry.free_capacity}", else: "Obsazeno"}
+            </span>
+          </div>
+          <p class="card-deadline">⏳ Konec registrace: {format_datetime(c.registration_deadline)}</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href={"#{~p"/souteze/#{c.id}"}#prihlaska"}>
+              {if c.status == :published, do: "Přihlásit se", else: if(c.status == :running, do: "Sledovat soutěž", else: "Zobrazit výsledky")}
+            </a>
+            <a class="btn" href={~p"/souteze/#{c.id}"}>Detail</a>
+          </div>
+        </article>
+      <% end %>
+    </div>
+
+    <div class="pagination">
+      <nav class="page-buttons" aria-label="Stránkování">
+        <%= if @page > 1 do %>
+          <.link class="page-link" patch={page_path(assigns, @page - 1)}>‹ Předchozí</.link>
+        <% else %>
+          <span class="page-link" aria-disabled="true">‹ Předchozí</span>
+        <% end %>
+        <span class="page-count">Strana {@page}</span>
+        <%= if @has_next do %>
+          <.link class="page-link" patch={page_path(assigns, @page + 1)}>Další ›</.link>
+        <% else %>
+          <span class="page-link" aria-disabled="true">Další ›</span>
+        <% end %>
+      </nav>
+    </div>
+  <% end %>
+</Layouts.app>

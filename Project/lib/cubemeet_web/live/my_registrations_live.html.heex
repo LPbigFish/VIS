@@ -1,0 +1,93 @@
+<Layouts.app flash={@flash} current_actor={@current_actor} actor_id={@actor_id} actor_notice={@actor_notice} demo_users={@demo_users}>
+  <h1>Moje přihlášky a výsledky</h1>
+
+  <%= if is_nil(@current_actor) do %>
+    <.empty_state
+      title="Nejprve vyberte herece"
+      body="Přihlášky i výsledky patří konkrétnímu uloženému herci (demo bez přihlašování). Vyberte soutěžícího v poli nahoře."
+    />
+  <% else %>
+    <section class="section">
+      <div class="section-head"><h2 style="margin: 0;">Přihlášky — {@current_actor.name}</h2></div>
+      <%= if @registrations == [] do %>
+        <.empty_state title="Žádné přihlášky" body="Tento herec zatím není přihlášený v žádné soutěži." />
+      <% else %>
+        <div class="table-scroll">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Soutěž</th>
+                <th>Stav přihlášky</th>
+                <th>Odesláno</th>
+                <th>Akce</th>
+              </tr>
+            </thead>
+            <tbody>
+              <%= for reg <- @registrations do %>
+                <tr>
+                  <td>
+                    <a href={~p"/souteze/#{reg.competition_id}"}>{reg.competition.name}</a>
+                    <.status_badge status={reg.competition.status} />
+                    <%= if reg.status == :rejected and reg.rejection_reason do %>
+                      <p class="rejection-reason">Důvod zamítnutí: {reg.rejection_reason}</p>
+                    <% end %>
+                  </td>
+                  <td><.status_badge status={reg.status} /></td>
+                  <td class="tnum">{format_datetime(reg.submitted_at)}</td>
+                  <td>
+                    <%= if reg.status in [:pending, :approved] do %>
+                      <button class="btn btn-danger btn-sm" phx-click="cancel-registration" phx-value-id={reg.id}>
+                        Zrušit
+                      </button>
+                    <% else %>
+                      <span class="muted">—</span>
+                    <% end %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% end %>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 style="margin: 0;">Výsledková historie</h2>
+        <span class="leaderboard-note">Prozatímní výsledky se mohou ještě měnit; finální vznikají zveřejněním soutěže.</span>
+      </div>
+      <%= if @history == [] do %>
+        <.empty_state title="Žádné výsledky" body="Tento herec zatím nemá žádné zaznamenané výsledky." />
+      <% else %>
+        <div class="table-scroll">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Soutěž</th>
+                <th>Disciplína</th>
+                <th class="num">Průměr</th>
+                <th class="num">Nejlepší</th>
+                <th class="num">Pořadí</th>
+                <th>Typ</th>
+                <th>Stav</th>
+              </tr>
+            </thead>
+            <tbody>
+              <%= for r <- @history do %>
+                <tr>
+                  <td><a href={~p"/souteze/#{r.competition_id}"}>{r.competition_name}</a></td>
+                  <td>{r.discipline_name} ({r.round_number}. kolo)</td>
+                  <td class="num result-time tnum">{format_time_cs(r.average_time_cs)}</td>
+                  <td class="num result-time tnum">{format_time_cs(r.best_time_cs)}</td>
+                  <td class="num result-rank tnum">{format_ranking(r.ranking)}</td>
+                  <td><.status_badge status={if r.final, do: :final, else: :provisional} /></td>
+                  <td><.status_badge status={r.result_status} /></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+</Layouts.app>

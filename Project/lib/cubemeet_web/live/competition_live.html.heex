@@ -1,0 +1,146 @@
+<Layouts.app flash={@flash} current_actor={@current_actor} actor_id={@actor_id} actor_notice={@actor_notice} demo_users={@demo_users}>
+  <%= if @state == :not_found do %>
+    <.empty_state title="Soutěž nenalezena" body="Soutěž neexistuje nebo není veřejná (koncepty se nezobrazují)." />
+    <p style="margin-top: 16px;"><a class="btn" href={~p"/"}>← Zpět na katalog</a></p>
+  <% else %>
+    <% c = @competition %>
+    <nav class="breadcrumbs" aria-label="Drozdková navigace">
+      <a href={~p"/"}>Soutěže</a> <span>/</span> <span>{c.name}</span>
+    </nav>
+
+    <div class="card-head">
+      <div>
+        <.status_badge status={c.status} />
+        <h1>{c.name}</h1>
+      </div>
+    </div>
+
+    <div class="detail-grid section">
+      <div class="card">
+        <h2>Informace o soutěži</h2>
+        <dl class="meta-list">
+          <div><dt>Místo konání</dt><dd>{c.location}</dd></div>
+          <div><dt>Termín</dt><dd>{format_datetime(c.starts_at)} – {format_datetime(c.ends_at)}</dd></div>
+          <div><dt>Konec registrace</dt><dd>{format_datetime(c.registration_deadline)}</dd></div>
+          <div><dt>Kapacita</dt>
+            <dd class="capacity tnum">
+              {@detail.free_capacity} volných z {c.capacity} míst
+              <%= if @detail.free_capacity == 0 do %><span class="capacity-full"> (obsazeno)</span><% end %>
+            </dd>
+          </div>
+          <div><dt>Stav</dt><dd><.status_badge status={c.status} /></dd></div>
+        </dl>
+
+        <h3>Nabízené disciplíny</h3>
+        <div class="card-pills">
+          <%= for cd <- @detail.disciplines do %>
+            <span class="pill">{cd.discipline.name}</span>
+          <% end %>
+        </div>
+        <%= if @detail.disciplines == [] do %>
+          <p class="muted">Soutěž nemá přiřazené disciplíny.</p>
+        <% end %>
+      </div>
+
+      <div class="card" id="prihlaska">
+        <h2>Přihláška</h2>
+        <%= if @my_registration do %>
+          <p>Vaše přihláška: <.status_badge status={@my_registration.status} /></p>
+          <%= if @my_registration.status == :rejected and @my_registration.rejection_reason do %>
+            <p class="rejection-reason">Důvod zamítnutí: {@my_registration.rejection_reason}</p>
+          <% end %>
+          <%= if @my_registration.status in [:pending, :approved] do %>
+            <button class="btn btn-danger" phx-click="cancel-registration" phx-value-id={@my_registration.id}>
+              Zrušit přihlášku
+            </button>
+          <% end %>
+        <% else %>
+          <%= if c.status != :published do %>
+            <p class="muted">
+              {cond do
+                c.status == :running -> "Soutěž probíhá — registrace jsou uzavřené."
+                c.status == :closed -> "Soutěž je uzavřená — registrace nejsou možné."
+                true -> "Registrace nejsou otevřené."
+              end}
+            </p>
+          <% else %>
+            <.form for={%{}} phx-submit="register">
+              <fieldset class="checkbox-group">
+                <legend class="field-label">Vyberte disciplíny</legend>
+                <%= for cd <- @detail.disciplines do %>
+                  <div class="check-option">
+                    <input type="checkbox" id={"disc-#{cd.id}"} name="discipline_ids[]" value={Integer.to_string(cd.id)} />
+                    <label for={"disc-#{cd.id}"}>{cd.discipline.name}</label>
+                  </div>
+                <% end %>
+              </fieldset>
+              <button type="submit" class="btn btn-primary">Odeslat přihlášku</button>
+            </.form>
+            <p class="field-help">Přihláška je odeslána za aktuálně vybraného herece (viz volební pole nahoře) a čeká na schválení.</p>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 style="margin: 0;">Kola a výsledky</h2>
+        <span class="leaderboard-note">
+          <%= if @results && @results[:final] do %>
+            Finální výsledky (soutěž uzavřena)
+          <% else %>
+            Prozatímní výsledky — mohou se ještě měnit
+          <% end %>
+        </span>
+      </div>
+
+      <%= if @rounds == [] do %>
+        <.empty_state title="Kola ještě nejsou zveřejněna" body="Kola vzniknou při zveřejnění soutěže." />
+      <% else %>
+        <%= if is_nil(@results) do %>
+          <.empty_state title="Výsledky nejsou k dispozici" />
+        <% else %>
+          <%= for round_entry <- @results.disciplines do %>
+            <%= for round <- round_entry.rounds do %>
+              <div class="card">
+                <h3>
+                  {round_entry.discipline_name} — {round.number}. kolo
+                  <span class="pill">{format_pill(round.format)}</span>
+                </h3>
+                <div class="table-scroll">
+                  <table class="data">
+                    <thead>
+                      <tr>
+                        <th class="num">Pořadí</th>
+                        <th>Soutěžící</th>
+                        <th class="num">Nejlepší</th>
+                        <th class="num">{format_metric_header(round.format)}</th>
+                        <th>Stav</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <%= for entry <- round.entries do %>
+                        <tr>
+                          <td class="num result-rank tnum">{format_ranking(entry.ranking)}</td>
+                          <td>{entry.user_name}</td>
+                          <td class="num result-time tnum">{format_time_cs(entry.best_time_cs)}</td>
+                          <td class="num result-time tnum">
+                            {format_time_cs(metric_value(round.format, entry))}
+                          </td>
+                          <td><.status_badge status={entry.result_status} /></td>
+                        </tr>
+                      <% end %>
+                      <%= if round.entries == [] do %>
+                        <tr><td colspan="5" class="muted">Žádné zapsané výsledky.</td></tr>
+                      <% end %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </section>
+  <% end %>
+</Layouts.app>

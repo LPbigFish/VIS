@@ -1,0 +1,34 @@
+<div class="portal-layout">
+  <header id="portal-header" class="portal-header" phx-update="ignore">
+    <div class="portal-header-inner">
+      <a class="brand" href={~p"/"}>
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span class="brand-name">CubeMeet</span>
+      </a>
+      <nav class="portal-nav" aria-label="Hlavní navigace">
+        <a class="nav-link" href={~p"/"}>Soutěže</a>
+        <a class="nav-link" href={~p"/?status=closed"}>Výsledky</a>
+        <a class="nav-link" href={~p"/moje-prihlasky"}>Moje přihlášky</a>
+        <a class="nav-link nav-link-secondary" href={~p"/zapis"}>Zápis pokusů</a>
+        <a class="nav-link nav-link-secondary" href={~p"/organizace"}>Organizátor</a>
+      </nav>
+      <div class="portal-header-actor">
+        <.actor_switcher
+          actor_id={@actor_id}
+          actor_notice={@actor_notice}
+          current_actor={@current_actor}
+          users={@demo_users}
+        />
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <.flash_group flash={@flash} />
+    {render_slot(@inner_block)}
+  </main>
+
+  <footer class="portal-footer">
+    <p>CubeMeet — zjednodušená demo ukázka portálu soutěží (bez přihlašování a WCA certifikace).</p>
+  </footer>
+</div>
