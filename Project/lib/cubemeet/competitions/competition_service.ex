@@ -190,7 +190,6 @@ defmodule CubeMeet.Competitions.CompetitionService do
   end
 
   defp notify_competition({:ok, competition}, event) do
-    # After commit, invalidation first, then observer fan-out, then events.
     CubeMeet.Infrastructure.ResultsCache.invalidate_competition(competition.id)
 
     Events.broadcast_observer(event, %{
